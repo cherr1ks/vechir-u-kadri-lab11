@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Підбір фільмів на вечір українською — Вечір у кадрі</title>
+    <title>Кінобюджет і Підбір фільмів на вечір українською — Вечір у кадрі</title>
     <meta
       name="description"
       content="Не знаєте, що подивитися ввечері? Дайте відповіді на 4 запитання й отримайте 2 фільми під ваш настрій. Дізнайтеся, де їх дивитися. Спробуйте!">
@@ -18,6 +18,8 @@
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fancyapps/ui@5.0/dist/fancybox/fancybox.css">
     <link rel="stylesheet" href="assets/css/media.css">
+  <link rel="stylesheet" href="assets/css/widget.css">
+    <script defer src="assets/js/widget.js"></script>
   </head>
   <body id="top" class="bg-night text-light antialiased">
     <a title="До основного вмісту" href="#main" class="bg-night sr-only z-50 focus:not-sr-only focus:fixed focus:p-4"
@@ -454,6 +456,7 @@
           <p class="eyebrow">Львів · На великому екрані</p>
           <h2 id="cinema-title">Планета Кіно</h2>
           <p>Хочеш піти в кіно? Перевір сеанси у ТРЦ Forum Lviv на вул. Під Дубом, 7Б.</p>
+          <a href="#budget">Порахувати бюджет ↓</a>
           <a title="Контакти кінотеатру" href="https://planetakino.ua/contacts/">Контакти кінотеатру ↗</a>
           <a title="Відкрити Google Maps" href="https://www.google.com/maps/search/?api=1&amp;query=Forum+Lviv">Відкрити Google Maps ↗</a>
           <!-- Інформер Open-Meteo запитує лише фіксовані координати Львова. -->
@@ -468,6 +471,40 @@
           src="https://www.google.com/maps?q=Forum+Lviv,+Lviv,+Ukraine&amp;hl=uk&amp;z=16&amp;output=embed"
           loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
       </section>
+      <section id="budget" class="wrap7 grid gap-8 py-14 md:grid-cols-2" aria-labelledby="budgetTitle">
+        <div>
+          <p class="text-honey">КІНОЗАЛ &nbsp; / &nbsp; ПЛАНУВАННЯ</p>
+          <h2 id="budgetTitle" class="font-display text-3xl font-extrabold tracking-tight lg:text-4xl">Скільки коштує вечір?</h2>
+          <p class="text-soft">Ціни умовні. Перекус рахуємо для кожного глядача.</p>
+          <div class="budget-fields">
+            <label>Глядачі (1–12)
+              <input class="border-line bg-surface" id="people" type="number" inputmode="numeric" required min="1" max="12" step="1" value="2" aria-describedby="warning">
+            </label>
+            <label>Формат сеансу
+              <select class="border-line bg-surface" id="format" aria-describedby="warning">
+                <option value="2D">2D · 160 грн</option>
+                <option value="3D">3D · 200 грн</option>
+                <option value="IMAX">IMAX · 260 грн</option>
+              </select>
+            </label>
+          </div>
+          <p id="warning" class="hidden" role="alert"></p>
+          <label class="extra"><input type="checkbox" id="corn"> Попкорн <span>+90 грн</span></label>
+          <label class="extra"><input type="checkbox" id="drink"> Напій <span>+50 грн</span></label>
+          <button type="button" id="clearBudget" class="text-honey">↺ Скинути вибір</button>
+        </div>
+        <div class="stub">
+          <div class="serial"><span>ВЕЧІР У КАДРІ</span><span>★ &nbsp; CINEMA</span></div>
+          <dl>
+            <div><dt>Квитки</dt><dd id="tickets">—</dd></div>
+            <div><dt>Перекус</dt><dd id="snacks">—</dd></div>
+            <div><dt>На одного</dt><dd id="each">—</dd></div>
+          </dl>
+          <div class="sum" aria-live="polite" aria-atomic="true">Разом <strong id="total">—</strong></div>
+          <div class="barcode" aria-hidden="true"></div>
+        </div>
+      </section>
+
       <section class="mx-auto grid w-full max-w-[1244px] gap-8 px-5 py-14 sm:px-8 md:grid-cols-2" id="faq">
         <div>
           <h2 class="font-display mb-6 text-3xl font-extrabold tracking-tight lg:text-4xl">
@@ -586,6 +623,7 @@
         <nav aria-label="Довідка">
           <h2 class="mb-2 font-bold">Про сервіс</h2>
           <a title="Кінотеатр у Львові" class="flex min-h-11 items-center hover:text-honey" href="#cinema">Кінотеатр у Львові</a>
+          <a href="#budget" class="hover:text-honey flex min-h-11 items-center">Бюджет вечора</a>
           <a title="Часті запитання" class="hover:text-honey focus-visible:text-honey flex min-h-11 items-center transition-colors"
             href="#faq"
             >Часті запитання</a>
